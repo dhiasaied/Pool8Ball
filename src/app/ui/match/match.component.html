@@ -1,0 +1,75 @@
+<app-aim-surface />
+
+<div class="top" data-in>
+  @if (game.solo()) {
+    <div class="solo">
+      <strong>{{ modeName() }}</strong>
+      @if (game.setup().mode === 'speed') {
+        <b class="big">{{ time() }}</b>
+        <span>{{ best() ? 'Best ' + best() : 'No best time yet' }}</span>
+      } @else {
+        <span>{{ game.onTable().length }} balls left</span>
+      }
+    </div>
+  } @else {
+    <app-player-plate [seat]="0" />
+    <div class="clock" [class.late]="game.phase() === 'aim' && game.clock() <= 10">
+      <span>{{ status() }}</span>
+      <b>{{ game.phase() === 'aim' ? game.clock() : '··' }}</b>
+    </div>
+    <app-player-plate [seat]="1" />
+  }
+</div>
+
+@if (game.setup().mode !== 'eight') {
+  <div class="rack" [attr.aria-label]="'Balls left'">
+    @for (id of game.onTable(); track id) {
+      <app-mini-ball [id]="id" [class.next]="game.setup().mode === 'nine' && game.targets()[0] === id" />
+    }
+  </div>
+}
+
+@if (game.notice(); as notice) {
+  <div class="toast" [class]="notice.tone" role="status" #toast><strong>{{ notice.title }}</strong>@if (notice.detail) {<span>{{ notice.detail }}</span>}</div>
+}
+
+<div class="low" data-in>
+  <app-spin-pad />
+  <div class="views" role="radiogroup" aria-label="Camera">
+    @for (view of views; track view.id) {
+      <button role="radio" [attr.aria-checked]="stage.view() === view.id" [attr.aria-label]="view.name" [title]="view.name" [class.on]="stage.view() === view.id" (click)="choose(view.id)"><app-icon [name]="view.icon" /></button>
+    }
+  </div>
+  @if (game.setup().mode === 'practice') {
+    <button class="tool" aria-label="Take the shot back" title="Take the shot back" [disabled]="!game.canUndo() || !game.canAim()" (click)="game.undo()"><app-icon name="undo" /></button>
+  }
+  <button class="tool" aria-label="Menu" title="Menu" (click)="openMenu()"><app-icon name="menu" /></button>
+</div>
+
+<div class="side" data-in><app-power-slider /></div>
+
+@if (hint()) { <p class="hint">{{ hint() }}</p> }
+
+<dialog #menu aria-labelledby="menu-title" (close)="game.paused.set(false)">
+  <h2 id="menu-title">Paused</h2>
+  <div class="toggles">
+    <button role="switch" [attr.aria-checked]="settings.sound()" (click)="settings.sound.set(!settings.sound())"><app-icon [name]="settings.sound() ? 'sound' : 'mute'" />Sound<i></i></button>
+    <button role="switch" [attr.aria-checked]="settings.guide()" (click)="settings.guide.set(!settings.guide())"><app-icon name="cue" />Aim guide<i></i></button>
+  </div>
+  <dl>
+    <div><dt>Aim</dt><dd>Drag, or <kbd>←</kbd> <kbd>→</kbd>. Hold <kbd>Shift</kbd> for small steps</dd></div>
+    <div><dt>Next ball</dt><dd><kbd>G</kbd></dd></div>
+    <div><dt>Shoot</dt><dd>Pull the cue, or hold and release <kbd>Space</kbd></dd></div>
+    <div><dt>Camera</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, scroll or pinch to zoom</dd></div>
+  </dl>
+  <button class="btn gold" autofocus (click)="resume()">Back to the table</button>
+  <div class="pair"><button class="btn line small" (click)="restart()">New rack</button><button class="btn line small" (click)="leave()">Leave</button></div>
+</dialog>
+
+<dialog #end class="end" aria-labelledby="end-title" (cancel)="$event.preventDefault()">
+  <h2 id="end-title">{{ title() }}</h2>
+  <p>{{ game.setup().mode === 'speed' ? (game.record() ? 'A new best time' : 'Your best is ' + best()) : game.result() }}</p>
+  <p class="stats"><span><b>{{ game.shots() }}</b> {{ game.shots() === 1 ? 'shot' : 'shots' }}</span><span><b>{{ game.fouls() }}</b> {{ game.fouls() === 1 ? 'foul' : 'fouls' }}</span></p>
+  <button class="btn gold" autofocus (click)="restart()"><app-icon name="play" />Play again</button>
+  <button class="btn line small" (click)="leave()">Change the game</button>
+</dialog>

@@ -1,0 +1,118 @@
+<header [class.solid]="scrolled()">
+  <a href="#hall" class="brand" (click)="go($event, 'hall')"><app-logo /></a>
+  <nav aria-label="Main">
+    <a href="#games" (click)="go($event, 'games')">Games</a>
+    <a href="#spin" (click)="go($event, 'spin')">Spin lesson</a>
+    <a href="#studio" (click)="go($event, 'studio')">Your table</a>
+  </nav>
+  <button class="btn gold small" (click)="quickPlay()"><app-icon name="play" />Play</button>
+</header>
+
+<main>
+  <section id="hall" class="hero" data-scene tabindex="-1">
+    <h1 data-in>The table is yours</h1>
+    <p class="lead" data-in>Eight-ball, nine-ball and a race against the clock, on a 3D table in your browser.</p>
+    <div class="row" data-in>
+      <button class="btn gold" (click)="quickPlay()"><app-icon name="play" />Play eight-ball</button>
+      <a class="btn line" href="#games" (click)="go($event, 'games')">Choose a game</a>
+    </div>
+  </section>
+
+  <section class="universe" data-scene aria-label="What makes Pool8Ball different">
+    <div class="rail" aria-hidden="true"><i [style.transform]="'scaleY(' + (step() + 1) / steps.length + ')'"></i></div>
+    @for (item of steps; track item.title; let i = $index) {
+      <article data-step [class.on]="step() === i">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.text }}</p>
+      </article>
+    }
+  </section>
+
+  <section id="games" class="side" data-scene tabindex="-1">
+    <div class="panel" data-reveal>
+      <h2>Pick your game</h2>
+      <div class="games" role="radiogroup" aria-label="Game">
+        @for (game of games; track game.mode) {
+          <button role="radio" [attr.aria-checked]="director.mode() === game.mode" [class.on]="director.mode() === game.mode" (click)="director.chooseMode(game.mode)">
+            <strong>{{ game.name }}</strong><small>{{ game.players }}</small>
+            <span>{{ game.text }}</span>
+          </button>
+        }
+      </div>
+      <div class="options">
+        @if (versus) {
+          <div class="switch" role="radiogroup" aria-label="Opponent">
+            <button role="radio" [attr.aria-checked]="rival() === 'robot'" [class.on]="rival() === 'robot'" (click)="rival.set('robot')"><app-icon name="robot" />Robot</button>
+            <button role="radio" [attr.aria-checked]="rival() === 'friend'" [class.on]="rival() === 'friend'" (click)="rival.set('friend')"><app-icon name="people" />Friend</button>
+          </div>
+          @if (rival() === 'robot') {
+            <div class="switch" role="radiogroup" aria-label="Robot level">
+              @for (item of levels; track item.id) {
+                <button role="radio" [attr.aria-checked]="level() === item.id" [class.on]="level() === item.id" (click)="level.set(item.id)">{{ item.name }}</button>
+              }
+            </div>
+          } @else {
+            <p class="hint">You share this screen and take turns.</p>
+          }
+        } @else if (director.mode() === 'speed') {
+          <p class="hint">{{ best() ? 'Your best time: ' + best() : 'Set your first time.' }}</p>
+        } @else {
+          <p class="hint">The rack comes back when the table is clear.</p>
+        }
+      </div>
+      <div><button class="btn gold" (click)="playChoice()"><app-icon name="play" />Rack them up</button></div>
+    </div>
+  </section>
+
+  <section id="spin" class="side" data-scene tabindex="-1">
+    <div class="panel" data-reveal>
+      <h2>Where you hit it is where it goes</h2>
+      <p class="lead">Choose a spot on the cue ball and watch the chalk line.</p>
+      <div class="lesson">
+        <div class="cueball" role="radiogroup" aria-label="Point of contact on the cue ball">
+          @for (item of lessons; track item.id) {
+            <button role="radio" [attr.aria-checked]="lesson().id === item.id" [attr.aria-label]="item.name" [class.on]="lesson().id === item.id" [style.left.%]="50 + item.x * 50" [style.top.%]="50 + item.y * 50" (click)="director.playLesson(item.id)"></button>
+          }
+        </div>
+        <div aria-live="polite">
+          <h3>{{ lesson().name }}</h3>
+          <p>{{ lesson().text }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" class="side right" data-scene tabindex="-1">
+    <div class="panel" data-reveal>
+      <h2>Dress the table</h2>
+      <p class="lead">Your choices follow you into every match.</p>
+      <fieldset>
+        <legend>Cloth <b>{{ settings.cloth().name }}</b></legend>
+        @for (item of cloths; track item.id) {
+          <button class="swatch" [class.on]="settings.cloth() === item" [attr.aria-pressed]="settings.cloth() === item" [attr.aria-label]="item.name" [style.background]="item.color" (click)="settings.cloth.set(item)"></button>
+        }
+      </fieldset>
+      <fieldset>
+        <legend>Frame <b>{{ settings.frame().name }}</b></legend>
+        @for (item of frames; track item.id) {
+          <button class="swatch" [class.on]="settings.frame() === item" [attr.aria-pressed]="settings.frame() === item" [attr.aria-label]="item.name" [style.background]="item.color" (click)="settings.frame.set(item)"></button>
+        }
+      </fieldset>
+      <fieldset>
+        <legend>Cue <b>{{ settings.cue().name }}</b></legend>
+        @for (item of cues; track item.id) {
+          <button class="swatch" [class.on]="settings.cue() === item" [attr.aria-pressed]="settings.cue() === item" [attr.aria-label]="item.name" [style.background]="item.color" (click)="settings.cue.set(item)"></button>
+        }
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="last" data-scene>
+    <div data-reveal>
+      <h2>Your break</h2>
+      <p class="lead">The balls are racked and the cue is chalked.</p>
+      <div class="row"><button class="btn gold" (click)="quickPlay()"><app-icon name="play" />Play eight-ball</button></div>
+    </div>
+    <footer><app-logo /><span>© Dhia Eddine Saied</span></footer>
+  </section>
+</main>

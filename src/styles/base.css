@@ -1,0 +1,36 @@
+:root {
+  --ink: #05070f;
+  --navy: #0b1226;
+  --line: #2a375c;
+  --blue: #3d7bff;
+  --gold: #ffbe3d;
+  --bone: #f2efe6;
+  --mist: #b1bbd4;
+  --red: #ff5a5f;
+  --teal: #3ee0c5;
+  --display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; color: var(--bone); font: 400 1rem/1.5 'Figtree Variable', system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.in-match { overflow: hidden; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
+button { font: inherit; }
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0 1.6rem; border: 2px solid transparent; border-radius: 0.6rem; font: 800 1.45rem/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s, background 0.2s; }
+.btn.gold { background: var(--gold); color: #1a1200; box-shadow: 0 5px 0 #b27a0c; }
+.btn.gold:hover { background: #ffcd66; }
+.btn.gold:active { transform: translateY(4px); box-shadow: 0 1px 0 #b27a0c; }
+.btn.line { background: rgb(5 7 15 / 0.7); border-color: #55648f; color: var(--bone); }
+.btn.line:hover { border-color: var(--bone); }
+.btn.small { min-height: 2.7rem; padding: 0 1.1rem; font-size: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

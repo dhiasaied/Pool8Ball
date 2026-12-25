@@ -1,0 +1,92 @@
+:host { position: relative; z-index: 1; display: block; pointer-events: none; }
+a, button { pointer-events: auto; }
+section:focus { outline: none; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 2rem; padding: 1rem clamp(1.1rem, 4vw, 3.5rem); padding-top: max(1rem, env(safe-area-inset-top)); transition: background 0.3s; }
+header.solid { background: rgb(5 7 15 / 0.86); }
+.brand { text-decoration: none; }
+nav { display: flex; gap: 1.8rem; margin-left: auto; }
+nav a { font: 700 1.2rem/1 var(--display); letter-spacing: 0.02em; color: var(--mist); text-decoration: none; padding: 0.6rem 0; }
+nav a:hover { color: var(--bone); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3.4rem, min(10.5vw, 16.5svh), 9rem); line-height: 0.86; letter-spacing: -0.012em; }
+h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 0.92; letter-spacing: -0.005em; }
+h3 { font-size: 1.8rem; line-height: 1; }
+p { margin: 0; line-height: 1.55; color: var(--mist); text-wrap: pretty; }
+.lead { font-size: 1.15rem; max-width: 36ch; }
+.row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; gap: 1.3rem; padding: max(6.5rem, 26svh) 1.25rem 2rem; text-align: center; }
+.hero .row { justify-content: center; }
+
+.universe { display: grid; padding: 0 clamp(1.25rem, 7vw, 7rem); }
+.universe article { grid-column: 1; min-height: 92svh; display: flex; flex-direction: column; justify-content: center; gap: 1rem; max-width: 27rem; padding-left: 2.6rem; opacity: 0.2; transition: opacity 0.45s; }
+.universe article.on { opacity: 1; }
+.universe article p { font-size: 1.1rem; }
+.rail { grid-area: 1 / 1 / span 4 / 2; align-self: start; position: sticky; top: 30svh; width: 3px; height: 40svh; }
+.rail::before, .rail i { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 40svh; background: var(--line); }
+.rail i { background: var(--gold); transform-origin: top; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.side { min-height: 118svh; display: flex; align-items: center; padding: 6rem clamp(1.25rem, 5.5vw, 5.5rem); }
+.side.right { justify-content: flex-end; }
+.panel { display: grid; gap: 1.5rem; width: min(31rem, 100%); padding: 1.9rem; border-radius: 1.2rem; background: rgb(5 7 15 / 0.84); }
+
+.games { display: grid; border-top: 1px solid var(--line); }
+.games button { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: baseline; padding: 0.85rem 0 0.85rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--mist); text-align: left; cursor: pointer; transition: padding 0.3s, color 0.2s; }
+.games strong { font: 800 1.7rem/1 var(--display); text-transform: uppercase; }
+.games small { font-size: 0.88rem; }
+.games span { grid-column: 1 / -1; font-size: 0.98rem; line-height: 1.45; display: none; }
+.games button:hover { color: var(--bone); }
+.games .on { color: var(--bone); padding-left: 1.1rem; box-shadow: inset 4px 0 0 var(--gold); }
+.games .on span { display: block; color: var(--mist); }
+
+.options { display: flex; flex-wrap: wrap; gap: 0.7rem; min-height: 2.9rem; align-items: center; }
+.hint { font-size: 0.98rem; }
+.switch { display: inline-flex; padding: 0.22rem; border-radius: 0.7rem; background: var(--navy); border: 1px solid var(--line); }
+.switch button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.4rem; padding: 0 0.85rem; border: 0; border-radius: 0.5rem; background: none; color: var(--mist); font-weight: 600; cursor: pointer; }
+.switch button:hover { color: var(--bone); }
+.switch .on, .switch .on:hover { background: var(--bone); color: var(--ink); }
+
+.lesson { display: grid; grid-template-columns: 11rem 1fr; gap: 1.8rem; align-items: center; }
+.lesson > div:last-child { display: grid; gap: 0.5rem; min-height: 9.5rem; align-content: center; }
+.cueball { position: relative; width: 11rem; aspect-ratio: 1; border-radius: 50%; background: var(--bone); }
+.cueball button { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.cueball button::before { content: ''; position: absolute; inset: 0.8rem; border-radius: 50%; border: 2px solid #8d93a5; transition: inset 0.25s, background 0.25s; }
+.cueball button:hover::before { border-color: var(--ink); }
+.cueball .on::before { inset: 0.35rem; background: var(--blue); border-color: var(--blue); }
+
+fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 0.65rem; color: var(--mist); }
+legend b { color: var(--bone); font-weight: 600; margin-left: 0.35rem; }
+.swatch { width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid rgb(242 239 230 / 0.25); cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; }
+.swatch:hover { transform: scale(1.07); }
+.swatch.on { border-color: var(--ink); box-shadow: 0 0 0 3px var(--gold); }
+
+.last { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 16svh 1.25rem 1.5rem; }
+.last > div { display: grid; gap: 1.2rem; justify-items: center; }
+.last h2 { font-size: clamp(3.4rem, 9vw, 7.5rem); }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 2rem; width: 100%; max-width: 84rem; color: var(--mist); }
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  nav { display: none; }
+  header { justify-content: space-between; }
+  .hero { padding-top: clamp(5.5rem, 13svh, 8rem); }
+  .universe article { grid-column: 1; min-height: 100svh; justify-content: flex-end; padding-bottom: 9svh; max-width: 34rem; }
+  .rail { top: 62svh; }
+  .rail { height: 28svh; }
+  .rail::before, .rail i { height: 28svh; }
+  .side { min-height: 122svh; align-items: flex-end; justify-content: center; padding: 44svh 0.8rem 1.2rem; }
+  .panel { gap: 1rem; width: min(36rem, 100%); padding: 1.3rem; }
+  .games button { padding-block: 0.6rem; }
+  .games strong { font-size: 1.45rem; }
+  .lesson { grid-template-columns: 8.5rem 1fr; gap: 1.1rem; }
+  .cueball { width: 8.5rem; }
+  fieldset { gap: 0.6rem; }
+  .swatch { width: 2.6rem; height: 2.6rem; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .hero { gap: 0.7rem; padding-top: 5.6rem; }
+  .hero .lead { max-width: none; font-size: 1rem; }
+  .hero .btn { min-height: 2.8rem; font-size: 1.2rem; }
+}
