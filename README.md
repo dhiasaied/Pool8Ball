@@ -31,7 +31,7 @@ Pool8Ball is an interactive 3D website and a complete pool game in one scene. Th
 
 Every shot is simulated. Balls slide, roll, spin, collide and drop according to a billiard physics engine written for this project. Everything runs in the browser, with no account and no server.
 
-The visual direction was inspired by [CueVerse](https://cueverse.gg/play/). The code, 3D models, textures, sounds, logo and copy were made for this project. Pool8Ball is not affiliated with CueVerse.
+The code, 3D models, textures, sounds, logo and copy were made for this project.
 
 ## Project Objectives
 
